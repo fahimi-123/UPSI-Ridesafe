@@ -13,7 +13,7 @@ class WelcomeScreen extends StatelessWidget {
   }
 
   Future<void> _openAdminPortal(BuildContext context) async {
-    final Uri uri = Uri.parse('https://example.com');
+    final Uri uri = Uri.parse('https://fahimi-123.github.io/UPSI-Ridesafe/');
     final bool launched = await launchUrl(
       uri,
       mode: LaunchMode.externalApplication,
