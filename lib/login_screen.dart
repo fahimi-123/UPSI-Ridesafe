@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'screens/rider_home_screen.dart';
+import 'screens/student_home_screen.dart';
 
 enum AccountRole { student, driver }
 
@@ -22,14 +24,48 @@ class _LoginScreenState extends State<LoginScreen> {
     _email = TextEditingController(text: _defaultEmail(_role));
   }
 
-  String _defaultEmail(AccountRole role) =>
-      role == AccountRole.student ? 'nur.amira@siswa.upsi.edu.my' : 'aisyah.driver@example.com';
+  String _defaultEmail(AccountRole role) => role == AccountRole.student
+      ? 'nur.amira@siswa.upsi.edu.my'
+      : 'aisyah.driver@example.com';
+
+  String _nameFromEmail(String email, String fallback) {
+    final localPart = email.split('@').first.trim();
+    if (localPart.isEmpty) return fallback;
+    final parts = localPart.split('.');
+    final rawName = parts.first.trim();
+    if (rawName.isEmpty) return fallback;
+    return '${rawName[0].toUpperCase()}${rawName.substring(1)}';
+  }
 
   void _setRole(AccountRole role) {
     setState(() {
       _role = role;
       _email.text = _defaultEmail(role);
     });
+  }
+
+  void _handleSignIn() {
+    final isStudent = _role == AccountRole.student;
+    final emailText = _email.text.trim();
+
+    if (isStudent) {
+      final studentName = _nameFromEmail(emailText, 'Amira');
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (_) => StudentHomeScreen(studentName: studentName),
+        ),
+      );
+      return;
+    }
+
+    final riderName = _nameFromEmail(emailText, 'Aisyah');
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (_) => RiderHomeScreen(riderName: riderName),
+      ),
+    );
   }
 
   @override
@@ -58,22 +94,29 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   Text(
                     isStudent ? 'Student login' : 'Driver login',
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                    style: const TextStyle(
+                        fontSize: 16, fontWeight: FontWeight.w600),
                   ),
                 ],
               ),
               const SizedBox(height: 16),
               const Text(
                 'WELCOME BACK',
-                style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFF155EEF)),
+                style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF155EEF)),
               ),
               Text(
                 isStudent ? 'Good to see you.' : 'Ready to drive?',
-                style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
+                style:
+                    const TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 4),
               Text(
-                isStudent ? 'Sign in to your student account.' : 'Sign in to your registered driver account.',
+                isStudent
+                    ? 'Sign in to your student account.'
+                    : 'Sign in to your registered driver account.',
                 style: const TextStyle(color: Color(0xFF64748B), fontSize: 13.5),
               ),
               const SizedBox(height: 16),
@@ -103,7 +146,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   labelText: isStudent ? 'UPSI student email' : 'Registered email',
                   filled: true,
                   fillColor: const Color(0xFFE9EEF6),
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
+                  border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: BorderSide.none),
                 ),
               ),
               const SizedBox(height: 12),
@@ -114,7 +159,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   labelText: 'Password',
                   filled: true,
                   fillColor: const Color(0xFFE9EEF6),
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
+                  border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: BorderSide.none),
                 ),
               ),
               const SizedBox(height: 8),
@@ -124,16 +171,13 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: 16),
               ElevatedButton(
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Signed in as ${_email.text}')),
-                  );
-                },
+                onPressed: _handleSignIn,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF155EEF),
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 15),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14)),
                 ),
                 child: Text(isStudent ? 'Sign in securely' : 'Sign in as driver'),
               ),
@@ -149,14 +193,18 @@ class _LoginScreenState extends State<LoginScreen> {
                   children: [
                     const Text(
                       'Your community, protected.',
-                      style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF15803D), fontSize: 13),
+                      style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFF15803D),
+                          fontSize: 13),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       isStudent
                           ? 'Student accounts are linked to a university email. Your contact details stay private until you book.'
                           : 'Only approved drivers can accept student rides. Verification is reviewed by authorized administrators.',
-                      style: const TextStyle(fontSize: 12, color: Color(0xFF374151)),
+                      style: const TextStyle(
+                          fontSize: 12, color: Color(0xFF374151)),
                     ),
                   ],
                 ),

@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'login_screen.dart';
 
 class WelcomeScreen extends StatelessWidget {
@@ -9,6 +10,20 @@ class WelcomeScreen extends StatelessWidget {
       context,
       MaterialPageRoute(builder: (_) => LoginScreen(initialRole: role)),
     );
+  }
+
+  Future<void> _openAdminPortal(BuildContext context) async {
+    final Uri uri = Uri.parse('https://example.com');
+    final bool launched = await launchUrl(
+      uri,
+      mode: LaunchMode.externalApplication,
+    );
+
+    if (!launched && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not open administrator portal.')),
+      );
+    }
   }
 
   @override
@@ -97,9 +112,19 @@ class WelcomeScreen extends StatelessWidget {
                 child: const Text('Continue as driver'),
               ),
               const SizedBox(height: 14),
-              const Text(
-                'Administrator access ->',
-                style: TextStyle(color: Color(0xFF155EEF), fontWeight: FontWeight.w600, fontSize: 13),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: GestureDetector(
+                  onTap: () => _openAdminPortal(context),
+                  child: const Text(
+                    'Administrator access ->',
+                    style: TextStyle(
+                      color: Color(0xFF155EEF),
+                      fontWeight: FontWeight.w600,
+                      fontSize: 13,
+                    ),
+                  ),
+                ),
               ),
               const SizedBox(height: 8),
               const Text(

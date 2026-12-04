@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
+import 'screens/admin_overview_screen.dart';
 import 'welcome_screen.dart';
 
 void main() {
@@ -17,7 +19,7 @@ class UpsiRideSafeApp extends StatelessWidget {
         useMaterial3: true,
         scaffoldBackgroundColor: const Color(0xFFF4F6FA),
       ),
-      home: const WelcomeScreen(),
+      home: kIsWeb ? const AdminOverviewScreen() : const WelcomeScreen(),
     );
   }
 }
